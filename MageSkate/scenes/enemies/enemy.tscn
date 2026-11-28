@@ -1,6 +1,19 @@
 [gd_scene format=3 uid="uid://bn01sqry1ithq"]
 
-[ext_resource type="Script" uid="uid://ct15rrvvqal3n" path="res://scenes/enemies/enemy.gd" id="1_6xk8f"]
+[ext_resource type="Script" uid="uid://ct15rrvvqal3n" path="res://scenes/enemies/enemy_template.gd" id="1_6xk8f"]
+[ext_resource type="Script" uid="uid://bku0x70bromsy" path="res://scripts/combat/health_component.gd" id="2_8e3ao"]
+[ext_resource type="Script" uid="uid://bb0t2ovl7wifo" path="res://addons/beehave/nodes/beehave_tree.gd" id="3_tihwb"]
+[ext_resource type="Script" uid="uid://cw22yurt5l74k" path="res://addons/beehave/nodes/composites/selector_reactive.gd" id="4_p7w77"]
+[ext_resource type="Script" uid="uid://cg016dbe7gs1x" path="res://addons/beehave/nodes/composites/sequence.gd" id="5_k4gvh"]
+[ext_resource type="Script" uid="uid://bl380nklf2fni" path="res://scenes/enemies/player_detected.gd" id="6_twn6s"]
+[ext_resource type="Script" uid="uid://ytwq003wx6im" path="res://scenes/enemies/player_in_attack_range.gd" id="7_sb86v"]
+[ext_resource type="Script" uid="uid://3gffu6d0q6dt" path="res://scenes/enemies/attack_action.gd" id="8_pe3k2"]
+[ext_resource type="Script" uid="uid://cm4uj1gp7akpd" path="res://scenes/enemies/chase_action.gd" id="9_kugq1"]
+[ext_resource type="Script" uid="uid://kr5jm1s37m4y" path="res://scenes/enemies/player_not_detected.gd" id="10_x3klb"]
+[ext_resource type="Script" uid="uid://ctuvxcliv8ogd" path="res://scenes/enemies/idle_action.gd" id="11_smbsv"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_wo77a"]
+size = Vector2(15, 20)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6dtq0"]
 
@@ -11,14 +24,63 @@ radius = 200.0
 script = ExtResource("1_6xk8f")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1622010458]
+texture = SubResource("PlaceholderTexture2D_wo77a")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=113478525]
 shape = SubResource("CapsuleShape2D_6dtq0")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1204197143]
+collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1818029429]
 shape = SubResource("CircleShape2D_6dtq0")
+
+[node name="Health" type="Node" parent="." unique_id=422000913]
+script = ExtResource("2_8e3ao")
+metadata/_custom_type_script = "uid://cbk1q7rxco87b"
+
+[node name="BeehaveTree" type="Node" parent="." unique_id=850458313 node_paths=PackedStringArray("blackboard", "actor")]
+script = ExtResource("3_tihwb")
+blackboard = NodePath("@Node@26875")
+actor = NodePath("..")
+metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
+
+[node name="SelectorComposite" type="Node" parent="BeehaveTree" unique_id=547871339]
+script = ExtResource("4_p7w77")
+metadata/_custom_type_script = "uid://cw22yurt5l74k"
+
+[node name="Attack" type="Node" parent="BeehaveTree/SelectorComposite" unique_id=1301271429]
+script = ExtResource("5_k4gvh")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="PlayerDetected" type="Node" parent="BeehaveTree/SelectorComposite/Attack" unique_id=1388538716]
+script = ExtResource("6_twn6s")
+
+[node name="PlayerInAttackRange" type="Node" parent="BeehaveTree/SelectorComposite/Attack" unique_id=856069581]
+script = ExtResource("7_sb86v")
+
+[node name="AttackAction" type="Node" parent="BeehaveTree/SelectorComposite/Attack" unique_id=1131723490]
+script = ExtResource("8_pe3k2")
+
+[node name="Chase" type="Node" parent="BeehaveTree/SelectorComposite" unique_id=1051820821]
+script = ExtResource("5_k4gvh")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="PlayerDetected" type="Node" parent="BeehaveTree/SelectorComposite/Chase" unique_id=1015331701]
+script = ExtResource("6_twn6s")
+
+[node name="ChaseAction" type="Node" parent="BeehaveTree/SelectorComposite/Chase" unique_id=937017063]
+script = ExtResource("9_kugq1")
+
+[node name="Idle" type="Node" parent="BeehaveTree/SelectorComposite" unique_id=162656552]
+script = ExtResource("5_k4gvh")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="PlayerNotDetected" type="Node" parent="BeehaveTree/SelectorComposite/Idle" unique_id=2113153613]
+script = ExtResource("10_x3klb")
+
+[node name="IdleAction" type="Node" parent="BeehaveTree/SelectorComposite/Idle" unique_id=1125154004]
+script = ExtResource("11_smbsv")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
