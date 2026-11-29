@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://10lwdhlb2bkn"]
+
+[ext_resource type="PackedScene" uid="uid://bn01sqry1ithq" path="res://scenes/enemies/enemy.tscn" id="1_5v5yc"]
+
+[node name="Enemy" unique_id=1979815843 instance=ExtResource("1_5v5yc")]
+randomize_speed = true
+move_speed = 200.0
+min_speed = 70.0
+max_speed = 200.0
+
+[node name="Health" parent="." index="3" unique_id=422000913]
+initial_max_health = 70
+
+[node name="BeehaveTree" parent="." index="4" unique_id=850458313 node_paths=PackedStringArray("blackboard")]
+blackboard = NodePath("@Node@51220")
