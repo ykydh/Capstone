@@ -43,7 +43,7 @@ func is_player_in_attack_range() -> bool:
 	if not is_instance_valid(player):
 		return false
 	
-	print("Attack Range")
+	#print("Attack Range")
 	return global_position.distance_to(
 		player.global_position
 	) <= attack_range
@@ -62,7 +62,7 @@ func move_toward_player() -> void:
 	)
 	
 	velocity = direction * move_speed
-	print("Chase")
+	 #print("Chase")
 	move_and_slide()
 
 

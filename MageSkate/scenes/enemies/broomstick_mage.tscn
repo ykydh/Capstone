@@ -1,15 +1,28 @@
 [gd_scene format=3 uid="uid://10lwdhlb2bkn"]
 
 [ext_resource type="PackedScene" uid="uid://bn01sqry1ithq" path="res://scenes/enemies/enemy.tscn" id="1_5v5yc"]
+[ext_resource type="Script" uid="uid://cwxiojsoggq7e" path="res://scripts/enemies/broomstick_mage.gd" id="2_gccex"]
+[ext_resource type="Script" uid="uid://dsymdw1qt75le" path="res://scripts/enemies/behaviors/broomstick_flight_action.gd" id="3_ougtm"]
 
 [node name="Enemy" unique_id=1979815843 instance=ExtResource("1_5v5yc")]
-randomize_speed = true
-move_speed = 200.0
-min_speed = 70.0
-max_speed = 200.0
+script = ExtResource("2_gccex")
+flight_min_speed = 50.0
+flight_max_speed = 130.0
+steering_interval = 0.8
+flight_acceleration = 180.0
+fall_chance = 0.15
+fall_check_interval = 3.0
+fall_trigger_distance = 250.0
+fall_duration = 1.5
+fall_gravity = 500.0
+fall_horizontal_speed = 100.0
 
 [node name="Health" parent="." index="3" unique_id=422000913]
 initial_max_health = 70
 
 [node name="BeehaveTree" parent="." index="4" unique_id=850458313 node_paths=PackedStringArray("blackboard")]
-blackboard = NodePath("@Node@51220")
+blackboard = NodePath("@Node@24795")
+
+[node name="Flight Action" type="Node" parent="BeehaveTree/SelectorComposite/Chase" parent_id_path=PackedInt32Array(1051820821) index="1" unique_id=386400707]
+script = ExtResource("3_ougtm")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cd7grq27pnjpm"]
 
-[ext_resource type="PackedScene" uid="uid://cbnj6ku17csnk" path="res://scenes/enemies/spark_mage.tscn" id="2_q02w0"]
+[ext_resource type="PackedScene" uid="uid://10lwdhlb2bkn" path="res://scenes/enemies/broomstick_mage.tscn" id="2_q02w0"]
 [ext_resource type="PackedScene" uid="uid://btm5yyv2rssgk" path="res://scenes/player/node_2d.tscn" id="2_v3rb3"]
 
 [node name="Enemy_test" type="Node2D" unique_id=714070377]
@@ -9,5 +9,4 @@
 position = Vector2(401, 390)
 
 [node name="Enemy" parent="." unique_id=1979815843 instance=ExtResource("2_q02w0")]
-position = Vector2(75, 116)
-attack_range = 100.0
+position = Vector2(85, 73)
