@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://nxwwsugfrlla"]
+
+[ext_resource type="Script" uid="uid://8yicpndo6x3p" path="res://scripts/player/player_character.gd" id="1_eebfp"]
+[ext_resource type="Texture2D" uid="uid://cq8pef3ixkwca" path="res://assets/MainC.png" id="2_e1j0t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynu3f"]
+atlas = ExtResource("2_e1j0t")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fmlua"]
+radius = 12.0
+
+[node name="player_character" type="CharacterBody2D" unique_id=1009941221]
+script = ExtResource("1_eebfp")
+
+[node name="player_sprite" type="Sprite2D" parent="." unique_id=25089173]
+texture_filter = 1
+scale = Vector2(0.22, 0.25)
+texture = SubResource("AtlasTexture_ynu3f")
+
+[node name="player_collision" type="CollisionShape2D" parent="." unique_id=1647072624]
+position = Vector2(-1, 1)
+shape = SubResource("CapsuleShape2D_fmlua")
