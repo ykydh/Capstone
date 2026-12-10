@@ -10,7 +10,6 @@ config_version=5
 
 [application]
 
-run/main_scene="uid://cd7grq27pnjpm"
 config/features=PackedStringArray("4.7")
 
 [autoload]
@@ -22,6 +21,11 @@ BeehaveGlobalDebugger="*uid://bl3ma400hpvsh"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor]
+
+version_control/plugin_name="GitPlugin"
+version_control/autoload_on_startup=true
 
 [editor_plugins]
 
