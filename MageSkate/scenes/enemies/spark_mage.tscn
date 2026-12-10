@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cbnj6ku17csnk"]
+
+[ext_resource type="PackedScene" uid="uid://bn01sqry1ithq" path="res://scenes/enemies/enemy.tscn" id="1_407wr"]
+
+[node name="Enemy" unique_id=1979815843 instance=ExtResource("1_407wr")]
+
+[node name="BeehaveTree" parent="." index="4" unique_id=850458313 node_paths=PackedStringArray("blackboard")]
+blackboard = NodePath("@Node@30499")
