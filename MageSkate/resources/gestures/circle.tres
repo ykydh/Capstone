@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GestureTemplate" format=3]
+
+[ext_resource type="Script" path="res://scripts/gesture/gesture_template.gd" id="1_tmpl"]
+
+[resource]
+script = ExtResource("1_tmpl")
+gesture_name = "circle"
+points = PackedVector2Array(50, 0, 62.9, 1.7, 75, 6.7, 85.4, 14.6, 93.3, 25, 98.3, 37.1, 100, 50, 98.3, 62.9, 93.3, 75, 85.4, 85.4, 75, 93.3, 62.9, 98.3, 50, 100, 37.1, 98.3, 25, 93.3, 14.6, 85.4, 6.7, 75, 1.7, 62.9, 0, 50, 1.7, 37.1, 6.7, 25, 14.6, 14.6, 25, 6.7, 37.1, 1.7, 50, 0)

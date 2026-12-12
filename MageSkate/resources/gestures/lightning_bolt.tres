@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GestureTemplate" format=3]
+
+[ext_resource type="Script" path="res://scripts/gesture/gesture_template.gd" id="1_tmpl"]
+
+[resource]
+script = ExtResource("1_tmpl")
+gesture_name = "lightning_bolt"
+points = PackedVector2Array(60, 0, 20, 55, 70, 45, 30, 100)
