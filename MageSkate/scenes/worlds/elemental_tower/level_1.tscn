@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://cm71vhuy4k5aj"]
+[gd_scene format=4 uid="uid://dm5ihtly27uhk"]
 
 [ext_resource type="Texture2D" uid="uid://n2b6oteh7r3c" path="res://assets/[FREE] Mine Tileset/FREE/5. Mine Tileset - Starter Pack 32p/1_Mine_Tileset_1.png" id="1_a7nl2"]
 [ext_resource type="Texture2D" uid="uid://cj4qr61yxll2" path="res://assets/[FREE] Mine Tileset/FREE/5. Mine Tileset - Starter Pack 32p/4_Foreground_1_Tile.png" id="2_hpaxi"]
@@ -1223,7 +1223,7 @@ tile_set = SubResource("TileSet_m8udr")
 
 [node name="background" type="TileMapLayer" parent="environment" unique_id=1985303132]
 
-[node name="player_character" parent="." unique_id=1009941221 instance=ExtResource("4_t3i7r")]
+[node name="player_character" parent="." unique_id=1009941221 groups=["player"] instance=ExtResource("4_t3i7r")]
 position = Vector2(540, 247)
 
 [node name="Enemy" parent="." unique_id=1979815843 instance=ExtResource("5_top43")]

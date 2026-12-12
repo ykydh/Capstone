@@ -9,6 +9,13 @@ extends CharacterBody2D
 @export var wall_jump_push: float = 250.0
 @export var wall_slide_speed: float = 80.0
 
+@onready var health: Health = $Health
+
+
+func _ready() -> void:
+	health.died.connect(_on_player_died)
+
+
 func _physics_process(delta):
 
 	# Gravity
@@ -40,3 +47,12 @@ func _physics_process(delta):
 		velocity.x = direction * speed
 
 	move_and_slide()
+
+
+func take_damage(amount: int) -> void:
+	health.take_damage(amount)
+
+
+func _on_player_died() -> void:
+	print("PLAYER DIED!")
+	queue_free()
