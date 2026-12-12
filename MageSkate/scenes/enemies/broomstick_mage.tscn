@@ -3,6 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://bn01sqry1ithq" path="res://scenes/enemies/enemy.tscn" id="1_5v5yc"]
 [ext_resource type="Script" uid="uid://cwxiojsoggq7e" path="res://scripts/enemies/broomstick_mage.gd" id="2_gccex"]
 [ext_resource type="Script" uid="uid://dsymdw1qt75le" path="res://scripts/enemies/behaviors/broomstick_flight_action.gd" id="3_ougtm"]
+[ext_resource type="Texture2D" uid="uid://dxxogh3isipct" path="res://assets/Enemy.png" id="3_ruhbs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgqvn"]
+atlas = ExtResource("3_ruhbs")
+region = Rect2(0, 0, 16, 16)
 
 [node name="Enemy" unique_id=1979815843 instance=ExtResource("1_5v5yc")]
 script = ExtResource("2_gccex")
@@ -17,11 +22,20 @@ fall_duration = 1.5
 fall_gravity = 500.0
 fall_horizontal_speed = 100.0
 
+[node name="Sprite2D" parent="." index="0" unique_id=1622010458]
+z_index = 1
+texture_filter = 1
+scale = Vector2(1.5, 1.5)
+texture = SubResource("AtlasTexture_kgqvn")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=113478525]
+z_index = 1
+
 [node name="Health" parent="." index="3" unique_id=422000913]
 initial_max_health = 70
 
 [node name="BeehaveTree" parent="." index="4" unique_id=850458313 node_paths=PackedStringArray("blackboard")]
-blackboard = NodePath("@Node@24795")
+blackboard = NodePath("@Node@22483")
 
 [node name="Flight Action" type="Node" parent="BeehaveTree/SelectorComposite/Chase" parent_id_path=PackedInt32Array(1051820821) index="1" unique_id=386400707]
 script = ExtResource("3_ougtm")

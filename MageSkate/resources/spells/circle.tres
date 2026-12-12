@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SpellInfo" format=3]
+
+[ext_resource type="Script" path="res://scripts/spells/spell_info.gd" id="1_info"]
+[ext_resource type="Resource" path="res://resources/gestures/circle.tres" id="2_gest"]
+
+[resource]
+script = ExtResource("1_info")
+display_name = "Circle"
+gesture = ExtResource("2_gest")
+effect = "Placeholder: prints \"CIRCLE cast!\" to the Output panel. No gameplay effect yet."
