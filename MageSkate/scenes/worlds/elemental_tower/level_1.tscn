@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://10lwdhlb2bkn" path="res://scenes/enemies/broomstick_mage.tscn" id="5_top43"]
 [ext_resource type="PackedScene" path="res://scenes/gesture/gesture_layer.tscn" id="6_gest"]
 [ext_resource type="Script" uid="uid://bhc14ar0ue226" path="res://scripts/gesture/gesture_actions.gd" id="7_gact"]
+[ext_resource type="PackedScene" path="res://scenes/ui/spellbook.tscn" id="8_book"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f1nes"]
 texture = ExtResource("1_a7nl2")
@@ -1232,6 +1233,8 @@ position = Vector2(759, 181)
 
 [node name="GestureActions" type="Node" parent="." unique_id=1637311996]
 script = ExtResource("7_gact")
+
+[node name="Spellbook" parent="." unique_id=1937446655 instance=ExtResource("8_book")]
 
 [connection signal="gesture_failed" from="GestureLayer" to="GestureActions" method="_on_gesture_failed"]
 [connection signal="gesture_recognized" from="GestureLayer" to="GestureActions" method="_on_gesture_recognized"]

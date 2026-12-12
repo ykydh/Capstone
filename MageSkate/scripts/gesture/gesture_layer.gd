@@ -97,6 +97,12 @@ func _finish() -> void:
 		gesture_failed.emit()
 
 
+# Drop a half-finished drawing when the game pauses (e.g. the spellbook opens).
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED and _drawing:
+		_cancel()
+
+
 func _cancel() -> void:
 	_drawing = false
 	_stroke.clear()
