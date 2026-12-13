@@ -14,6 +14,9 @@ extends CharacterBody2D
 
 func _ready() -> void:
 	health.died.connect(_on_player_died)
+	health.health_changed.connect(_on_health_changed)
+	
+	print("Player Health: ", health.current_health, "/", health.max_health)
 
 
 func _physics_process(delta):
@@ -56,3 +59,6 @@ func take_damage(amount: int) -> void:
 func _on_player_died() -> void:
 	print("PLAYER DIED!")
 	queue_free()
+	
+func _on_health_changed(current_health: int, max_health: int) -> void:
+	print("Player Health: ", current_health, "/", max_health)
