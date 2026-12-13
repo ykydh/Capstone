@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bmnmxkdlqxqbo"]
+
+[ext_resource type="Texture2D" uid="uid://dfqw0mjarheee" path="res://assets/IMG_2009.jpg" id="1_n17qi"]
+
+[sub_resource type="Gradient" id="Gradient_eqhve"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fmlua"]
+gradient = SubResource("Gradient_eqhve")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[node name="TitleScreen" type="Node2D" unique_id=1177544138]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1240345076]
+modulate = Color(0.41062272, 0.41062272, 0.41062272, 1)
+offset_left = 382.0
+offset_top = 1371.0
+offset_right = 2285.0
+offset_bottom = 3791.0
+scale = Vector2(3.832889, 4.0828366)
+texture = ExtResource("1_n17qi")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=831825872]
+z_index = -1
+offset_left = -1463.0
+offset_top = -741.0
+offset_right = 9324.0
+offset_bottom = 13408.0
+texture = SubResource("GradientTexture2D_fmlua")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=61405123]
+position = Vector2(4130, 6133)
+scale = Vector2(-22.815937, 12.742061)
+zoom = Vector2(0.233, 0.1)
