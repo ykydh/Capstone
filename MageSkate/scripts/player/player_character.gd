@@ -58,7 +58,11 @@ func take_damage(amount: int) -> void:
 
 func _on_player_died() -> void:
 	print("PLAYER DIED!")
-	queue_free()
+	# Stay in the scene so the camera keeps showing where we died behind the
+	# death screen; just vanish and stop moving. Respawn reloads the level.
+	$player_sprite.visible = false
+	velocity = Vector2.ZERO
+	set_physics_process(false)
 	
 func _on_health_changed(current_health: int, max_health: int) -> void:
 	print("Player Health: ", current_health, "/", max_health)

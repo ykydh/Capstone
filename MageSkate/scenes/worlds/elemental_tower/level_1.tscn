@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bhc14ar0ue226" path="res://scripts/gesture/gesture_actions.gd" id="7_gact"]
 [ext_resource type="PackedScene" path="res://scenes/ui/spellbook.tscn" id="8_book"]
 [ext_resource type="PackedScene" path="res://scenes/ui/health_bar.tscn" id="9_hbar"]
+[ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="10_death"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jqn86"]
 texture = ExtResource("4_kgqvn")
@@ -782,6 +783,8 @@ script = ExtResource("7_gact")
 [node name="Spellbook" parent="." unique_id=1937446655 instance=ExtResource("8_book")]
 
 [node name="HealthBar" parent="." instance=ExtResource("9_hbar")]
+
+[node name="DeathScreen" parent="." instance=ExtResource("10_death")]
 
 [connection signal="gesture_failed" from="GestureLayer" to="GestureActions" method="_on_gesture_failed"]
 [connection signal="gesture_recognized" from="GestureLayer" to="GestureActions" method="_on_gesture_recognized"]
